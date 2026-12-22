@@ -1,1 +1,49 @@
 
+[project]
+name = 'lucifer'
+version = '0.1.0'
+description = 'Logger utility based on a CLI starter template from the Python logging cookbook.'
+readme = 'README.md'
+requires-python = '>=3.10'
+dependencies = []
+
+[project.scripts]
+lucifer = 'lucifer.main:main'
+
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.lint]
+select = ['E', 'F', 'W', 'I', 'B', 'UP', 'N', 'SIM', 'D']
+ignore = ['D105', 'D107', 'D203', 'D213']
+
+[tool.ruff.lint.per-file-ignores]
+'tests/*' = ['D']
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = 'single'
+multiline-quotes = 'single'
+docstring-quotes = 'single'
+
+[tool.ruff.format]
+quote-style = 'preserve'
+line-ending = 'cr-lf'
+
+[tool.mypy]
+python-version = '3.13'
+files = ['src', 'tests']
+strict = true
+
+[tool.pytest.ini_options]
+asyncio_mode = 'strict'
+asyncio_default_fixture_loop_scope = 'function'
+testpaths = ['tests']
+addopts = ['-ra', '--strict-markers', '--strict-config']
+filterwarnings = ['error']
+
+[build-system]
+requires = ['uv_build>=0.12.5,<0.13.0']
+build-backend = 'uv_build'
