@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from logging_cli.cmds.format import quote_services, service_noun
 
 
-class StopCommand:
+class StopCmd:
     '''Stop one or more services.'''
 
     name = 'stop'
