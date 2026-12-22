@@ -1,8 +1,8 @@
-"""Subcommands. Each one is in its own module."""
+'''Subcommands. Each one is in its own module.'''
 
-from service_cli.commands.base import Command
-from service_cli.commands.restart import RestartCommand
-from service_cli.commands.start import StartCommand
-from service_cli.commands.stop import StopCommand
+from logging_cli.cmds.base import Command
+from logging_cli.cmds.restart import RestartCommand
+from logging_cli.cmds.start import StartCommand
+from logging_cli.cmds.stop import StopCommand
 
-__all__ = ["Command", "RestartCommand", "StartCommand", "StopCommand"]
+__all__ = ['Command', 'RestartCommand', 'StartCommand', 'StopCommand']
