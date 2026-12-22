@@ -5,7 +5,7 @@ import logging
 from collections.abc import Sequence
 
 
-class StartCommand:
+class StartCmd:
     '''Start a single named service.'''
 
     name = 'start'
