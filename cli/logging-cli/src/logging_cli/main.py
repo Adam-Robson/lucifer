@@ -28,10 +28,10 @@ def build_cmds() -> dict[str, Cmd]:
 
 def build_parser(cmds: Mapping[str, Cmd]) -> argparse.ArgumentParser:
     '''Create the argument parser with a subparser per cmd.'''
-    parser = argparser.ArgumentParser(prog=PROG)
+    parser = argparse.ArgumentParser(prog=PROG)
     parser.add_argument('--log-level', default=DEFAULT_LEVEL, choices=LEVELS)
     subparsers = parser.add_subparsers(
-        dest='command', required=True, help='Available commands:'
+        dest='cmd', required=True, help='Available commands:'
     )
     for c in cmds.values():
         subparser = subparsers.add_parser(c.name, help=c.help)
@@ -41,7 +41,7 @@ def build_parser(cmds: Mapping[str, Cmd]) -> argparse.ArgumentParser:
             nargs=c.nargs,
             help=f'Name of service to {c.name}',
         )
-        return parser
+    return parser
 
 
 def main(

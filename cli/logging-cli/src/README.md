@@ -10,7 +10,7 @@ rebuilt for my own style, standards and principles.
 It starts, stops, and restarts services and shows how one
 `--log-level` option controls the logging of every sub-command.
 
-Standards lib. Python 3.10 or later.
+Standards lib. Python 3.13 or later.
 
 ## How to Run
 

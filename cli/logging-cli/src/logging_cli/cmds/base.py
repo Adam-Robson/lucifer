@@ -9,8 +9,9 @@ class Cmd(Protocol):
     A subcommand the CLI can register and dispatch to.
     `name` is the word typed on the command line;
     `help` is shown by `--help`;
-    `nargs` is handed to `argparse` to enumerate the names the command
-    will take ("1" for one and "+" for one or more)
+    `nargs` are the arguments handed to `argparse` when defining the command
+    to execute. specify number of arguments expected by 1 for one,
+    or + for one or more.
     '''
 
     name: str

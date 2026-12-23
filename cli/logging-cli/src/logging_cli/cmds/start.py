@@ -22,4 +22,4 @@ class StartCmd:
         service = services[0]
         self._logger.debug('About to start %s', service)
         # process commands ...
-        self._logger.info('Started the "%s" service.', service)
+        self._logger.info('Started the \'%s\' service.', service)
