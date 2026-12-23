@@ -30,24 +30,33 @@ $ python -m logging_cli --log-level WARNING restart foo bar baz
 Log levels: `DEBUG` `INFO` `WARNING` `ERROR` `CRITICAL`
 Logs go to standard error. Bad input exits code 2.
 
+## Use from Python
+
+```python
+from logging_cli import Logger
+
+logger = Logger('DEBUG')
+logger.start('foo')
+logger.stop('foo', 'bar')
+```
+
+`Logger(level, stream, name)` configures only its own named logger, so it
+does not change the logging of the program that imports it.
+
 ## Layout
 
-| File                          | Role                                       |
-|-------------------------------|--------------------------------------------|
-| `logging_cli/main.py`         | Build parser, configure logger, dispatches |
-| `logging_cli/config.py`       | Log levels, format and configure logger    |
-| `logging_cli/cmds/base.py`    | `Cmd` protocol every subcommand meets      |
-| `logging_cli/cmds/start.py`   | `start NAME`                               |
-| `logging_cli/cmds/stop.py`    | `stop NAME [NAME ...]`                     |
-| `logging_cli/cmds/restart.py` | `restart NAME [NAME ...]`                  |
-| `logging_cli/cmds/format.py`  | `'a', 'b' and 'c'` list wording            |
-| `tests/support.py`            | shared test help                           |
+| File                       | Role                                        |
+|----------------------------|---------------------------------------------|
+| `logging_cli/logger.py`    | `Logger`: setup, commands and list wording  |
+| `logging_cli/cli.py`       | `Cli`: parses arguments and calls `Logger`  |
+| `logging_cli/constants.py` | Log levels, format and the command table    |
+| `logging_cli/main.py`      | Entry point for the installed command       |
+| `tests/support.py`         | shared test help                            |
 
 ## Add a command
 
-1. Write a class with `name`, `help`, `nargs` and `run(services)`, that
-   takes a `logging.Logger` in its constructor.
-2. Add it to the tuple in `build_cmds()` in `main.py`
+1. Add a method to `Logger`.
+2. Add its name, help text and `nargs` to `COMMANDS` in `constants.py`.
 
 ## Configuration
 

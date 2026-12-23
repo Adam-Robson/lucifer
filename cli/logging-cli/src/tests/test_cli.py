@@ -1,15 +1,21 @@
 '''End-to-end checks against the sample output in cookbook.'''
 
-import io
-import logging
+import unittest
 
-from logging_cli.config import config
-from tests.support import RootLoggerIsolation
+from logging_cli import Logger
+from logging_cli.constants import COMMANDS
 from tests.support import run_cli
 from tests.support import run_cli_expecting_usage_error
 
 
-class DefaultLevelTests(RootLoggerIsolation):
+class CommandTests(unittest.TestCase):
+    def test_every_command_is_a_logger_method(self) -> None:
+        # The CLI looks methods up by name, so a typo would only show at run
+        # time without this check.
+        for name, _, _ in COMMANDS:
+            with self.subTest(name=name):
+                self.assertTrue(callable(getattr(Logger, name, None)))
+
     def test_start(self) -> None:
         self.assertEqual(
             run_cli(['start', 'foo']),
@@ -30,7 +36,7 @@ class DefaultLevelTests(RootLoggerIsolation):
         )
 
 
-class LogLevelTests(RootLoggerIsolation):
+class LogLevelTests(unittest.TestCase):
     def test_debug_adds_detail(self) -> None:
         self.assertEqual(
             run_cli(['--log-level', 'DEBUG', 'stop', 'foo', 'bar']),
@@ -44,7 +50,7 @@ class LogLevelTests(RootLoggerIsolation):
                 self.assertEqual(run_cli(['--log-level', 'WARNING', *argv]), '')
 
 
-class UsageErrorTests(RootLoggerIsolation):
+class UsageErrorTests(unittest.TestCase):
     def test_bad_input_exits_with_code_2(self) -> None:
         cases: tuple[list[str], ...] = (
             [],
@@ -57,17 +63,3 @@ class UsageErrorTests(RootLoggerIsolation):
         for argv in cases:
             with self.subTest(argv=argv):
                 self.assertEqual(run_cli_expecting_usage_error(argv), 2)
-
-
-class ConfigureLoggingTests(RootLoggerIsolation):
-    def test_second_call_replaces_first_handler(self) -> None:
-        first, second = io.StringIO(), io.StringIO()
-        config('INFO', first)
-        config('INFO', second)
-        logging.getLogger('check').info('hello')
-        self.assertEqual(first.getvalue(), '')
-        self.assertEqual(second.getvalue(), 'INFO check hello\n')
-
-    def test_unknown_level_is_rejected(self) -> None:
-        with self.assertRaises(ValueError):
-            config('LOUD', None)
