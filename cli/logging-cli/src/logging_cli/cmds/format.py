@@ -4,8 +4,7 @@ from collections.abc import Sequence
 
 
 def quote_services(names: Sequence[str]) -> str:
-    '''
-    Join names as `'a'`, `'a' and 'b'` or `'a', 'b' and 'c'`.
+    '''Join names as `'a'`, `'a' and 'b'` or `'a', 'b' and 'c'`.
 
     Raise `ValueError` when `names` is empty.
     '''

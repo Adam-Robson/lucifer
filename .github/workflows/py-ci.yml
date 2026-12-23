@@ -14,42 +14,42 @@ concurrency:
 permissions:
   contents: read
 
-join:
+jobs:
   check:
     name: ${{ matrix.project }}
     #  Windows
     runs-on: windows-latest
-    
+
     strategy:
       fail-fast: false
       matrix:
         project:
-          - logging-cli
-    
+          - cli/logging-cli/src
+
     defaults:
       run:
         shell: pwsh
         working-directory: ${{ matrix.project }}
-    
+
     steps:
       - name: Check out
         uses: actions/checkout@v7
-      
+
       - name: Installation
-        uses: astral-sh/setup-uv@7
+        uses: astral-sh/setup-uv@v7
         with:
          enable-cache: true
-         cache-dependency-glob: ${{ matrix. project }}/uv.lock
+         cache-dependency-glob: ${{ matrix.project }}/uv.lock
 
       - name: Install Python
         # read the version from .python-version file
         run: uv sync --locked
-      
+
       - name: Lint
         run: uv run ruff check .
-      
+
       - name: Type check
         run: uv run mypy
-        
+
       - name: Test
         run: uv run pytest

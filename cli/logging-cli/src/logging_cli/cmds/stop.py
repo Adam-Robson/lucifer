@@ -3,7 +3,8 @@
 import logging
 from collections.abc import Sequence
 
-from logging_cli.cmds.format import quote_services, service_noun
+from logging_cli.cmds.format import quote_services
+from logging_cli.cmds.format import service_noun
 
 
 class StopCmd:

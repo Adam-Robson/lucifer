@@ -11,6 +11,7 @@ from logging_cli.main import main
 
 class RootLoggerIsolation(unittest.TestCase):
     '''Restore the root logger after each test that configures logging.'''
+
     def setUp(self) -> None:
         root = logging.getLogger()
         self._saved_handlers = root.handlers[:]
@@ -36,4 +37,4 @@ def run_cli_expecting_usage_error(argv: Sequence[str]) -> int:
             main(argv, stream=io.StringIO())
         except SystemExit as exc:
             return int(exc.code or 0)
-    raise AssertionError("expected argparse to exit")
+    raise AssertionError('expected argparse to exit')

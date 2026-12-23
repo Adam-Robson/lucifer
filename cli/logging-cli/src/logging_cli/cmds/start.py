@@ -1,4 +1,3 @@
-
 '''`start` subcommand: starts a single service.'''
 
 import logging

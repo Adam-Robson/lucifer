@@ -32,22 +32,22 @@ Logs go to standard error. Bad input exits code 2.
 
 ## Layout
 
-|    File                       | Role                                       |
+| File                          | Role                                       |
 |-------------------------------|--------------------------------------------|
 | `logging_cli/main.py`         | Build parser, configure logger, dispatches |
-| `logging_cli/setup.py`        | Log levels, format and configure logger    |
-| `logging_cli/commands/base`   | `Command` protocol every subcommand meets  |
-| `logging_cli/commands/start`  | `start NAME`                               |
-| `logging_cli/commands/stop`   | `stop NAME [NAME ...]`                     |
-| `logging_cli/commands/restart`| `restart NAME [NAME ...]`                  |
-| `logging_cli/commands/format` | `'a', 'b', 'c'` list wording               |
-| `tests/support`               | shared test help                           |
+| `logging_cli/config.py`       | Log levels, format and configure logger    |
+| `logging_cli/cmds/base.py`    | `Cmd` protocol every subcommand meets      |
+| `logging_cli/cmds/start.py`   | `start NAME`                               |
+| `logging_cli/cmds/stop.py`    | `stop NAME [NAME ...]`                     |
+| `logging_cli/cmds/restart.py` | `restart NAME [NAME ...]`                  |
+| `logging_cli/cmds/format.py`  | `'a', 'b' and 'c'` list wording            |
+| `tests/support.py`            | shared test help                           |
 
 ## Add a command
 
 1. Write a class with `name`, `help`, `nargs` and `run(services)`, that
    takes a `logging.Logger` in its constructor.
-2. Add it to the tuple in `build_commands()` in `main.py`
+2. Add it to the tuple in `build_cmds()` in `main.py`
 
 ## Configuration
 
@@ -56,7 +56,8 @@ No environment variables are used.
 ## Tests
 
 ```sh
-python -m unittest
-ruff check . && ruff format --check .
-mypy logging_cli tests
+uv sync
+uv run pytest
+uv run ruff check . && uv run ruff format --check .
+uv run mypy
 ```

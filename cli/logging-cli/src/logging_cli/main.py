@@ -2,22 +2,23 @@
 
 import argparse
 import logging
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
+from collections.abc import Sequence
 from typing import TextIO
 
 from logging_cli.cmds import Cmd
+from logging_cli.cmds import RestartCmd
 from logging_cli.cmds import StartCmd
 from logging_cli.cmds import StopCmd
-from logging_cli.cmds import RestartCmd
-from logging_cli.config import DEFAULT_LEVEL, LEVELS, config
+from logging_cli.config import DEFAULT_LEVEL
+from logging_cli.config import LEVELS
+from logging_cli.config import config
 
 PROG = 'logging_cli'
 
 
 def build_cmds() -> dict[str, Cmd]:
-    '''
-    Create every cmd, each with its own named logger.
-    '''
+    '''Create every cmd, each with its own named logger.'''
     cmds: tuple[Cmd, ...] = (
         StartCmd(logging.getLogger('start')),
         StopCmd(logging.getLogger('stop')),
@@ -49,7 +50,7 @@ def main(
     stream: TextIO | None = None,
     cmds: Mapping[str, Cmd] | None = None,
 ) -> int:
-    '''Run the CLI and return the process exit code'''
+    '''Run the CLI and return the process exit code.'''
     registry = build_cmds() if cmds is None else cmds
     options = build_parser(registry).parse_args(argv)
     config(options.log_level, stream)
@@ -57,4 +58,3 @@ def main(
     names = options.names
     registry[cmd_name].run(names)
     return 0
-    
