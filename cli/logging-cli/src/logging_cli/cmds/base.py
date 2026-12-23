@@ -10,7 +10,7 @@ class Cmd(Protocol):
     `name` is the word typed on the command line;
     `help` is shown by `--help`;
     `nargs` is handed to `argparse` to enumerate the names the command
-    will take ("1" for one and "+" for one or more)
+    will take ('1' for one and '+' for one or more)
     '''
 
     name: str

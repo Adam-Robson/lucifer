@@ -1,0 +1,54 @@
+[project]
+name = 'configleaf'
+version = '0.1.0'
+description = 'Add your description here'
+readme = 'README.md'
+requires-python = '>=3.13'
+dependencies = []
+authors = [
+    { name = 'adam-robson_CCIT', email = 'adam.robson@ccinvest.com' }
+]
+
+[project.scripts]
+configleaf = 'configleaf:main'
+
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.lint]
+select = ['E', 'F', 'W', 'I', 'B', 'UP', 'N', 'SIM', 'D']
+ignore = ['D105', 'D107', 'D203', 'D213', 'D300']
+
+[tool.ruff.lint.pydocstyle]
+convention = 'google'
+
+[tool.ruff.lint.per-file-ignores]
+'tests/*' = ['D']
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = 'single'
+multiline-quotes = 'single'
+docstring-quotes = 'single'
+
+[tool.ruff.format]
+quote-style = 'preserve'
+line-ending = 'cr-lf'
+
+[tool.mypy]
+python_version = '3.13'
+files = ['src', 'tests']
+strict = true
+
+[tool.pytest.ini_options]
+asyncio_mode = 'strict'
+asyncio_default_fixture_loop_scope = 'function'
+testpaths = ['tests']
+addopts = ['-ra', '--strict-markers', '--strict-config']
+filterwarnings = ['error']
+
+[build-system]
+requires = ['uv_build>=0.12.5,<0.13.0']
+build-backend = 'uv_build'

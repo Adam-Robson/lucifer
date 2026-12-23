@@ -26,7 +26,7 @@ def run_cli(argv: Sequence[str]) -> str:
     '''Run the CLI in-process and return everything it logged.'''
     stream = io.StringIO()
     main(argv, stream=stream)
-    return stream.getValue()
+    return stream.getvalue()
 
 
 def run_cli_expecting_usage_error(argv: Sequence[str]) -> int:
@@ -36,4 +36,4 @@ def run_cli_expecting_usage_error(argv: Sequence[str]) -> int:
             main(argv, stream=io.StringIO())
         except SystemExit as exc:
             return int(exc.code or 0)
-    raise AssertionError("expected argparse to exit")
+    raise AssertionError('expected argparse to exit')

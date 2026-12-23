@@ -4,29 +4,27 @@ import io
 import logging
 
 from logging_cli.config import config
-from tests.support import (
-    RootLoggerIsolation,
-    run_cli,
-    run_cli_expecting_usage_error,
-)
+from tests.support import RootLoggerIsolation
+from tests.support import run_cli
+from tests.support import run_cli_expecting_usage_error
 
 
 class DefaultLevelTests(RootLoggerIsolation):
     def test_start(self) -> None:
         self.assertEqual(
-            run_cli(['start', 'foo']), "INFO start Started the 'foo' service.\n"
+            run_cli(['start', 'foo']), 'INFO start Started the 'foo' service.\n'
         )
 
     def test_stop(self) -> None:
         self.assertEqual(
-            run_cli(['stop', 'foo', 'bar']),    
-            "INFO stop Stopped the 'foo' and 'bar' services.\n",
+            run_cli(['stop', 'foo', 'bar']),
+            'INFO stop Stopped the 'foo' and 'bar' services.\n',
         )
 
     def test_restart(self) -> None:
         self.assertEqual(
             run_cli(['restart', 'foo', 'bar', 'baz']),
-            "INFO restart Restarted the 'foo', 'bar' and 'baz' services.\n",
+            'INFO restart Restarted the 'foo', 'bar' and 'baz' services.\n',
         )
 
 
@@ -34,8 +32,8 @@ class LogLevelTests(RootLoggerIsolation):
     def test_debug_adds_detail(self) -> None:
         self.assertEqual(
             run_cli(['--log-level', 'DEBUG', 'stop', 'foo', 'bar']),
-            "DEBUG stop About to stop 'foo' and 'bar'\n"
-            "INFO stop Stopped the 'foo' and 'bar' services.\n",
+            'DEBUG stop About to stop 'foo' and 'bar'\n'
+            'INFO stop Stopped the 'foo' and 'bar' services.\n',
         )
 
     def test_warning_silences_commands(self) -> None:
