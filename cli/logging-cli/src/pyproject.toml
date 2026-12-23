@@ -1,20 +1,20 @@
 [project]
-name = 'lucifer'
+name = 'logging-cli'
 version = '0.1.0'
 description = 'Logger utility based on a CLI starter template from the Python logging cookbook.'
 readme = 'README.md'
-requires-python = '>=3.10'
+requires-python = '>=3.13'
 dependencies = []
 
 [project.scripts]
-lucifer = 'lucifer.main:main'
+logging_cli = 'logging_cli.main:main'
 
 [tool.ruff]
 line-length = 80
 
 [tool.ruff.lint]
 select = ['E', 'F', 'W', 'I', 'B', 'UP', 'N', 'SIM', 'D']
-ignore = ['D105', 'D107', 'D203', 'D213']
+ignore = ['D105', 'D107', 'D203', 'D213', 'D300']
 
 [tool.ruff.lint.per-file-ignores]
 'tests/*' = ['D']
@@ -29,16 +29,14 @@ docstring-quotes = 'single'
 
 [tool.ruff.format]
 quote-style = 'preserve'
-line-ending = 'cr-lf'
+line-ending = 'lf'
 
 [tool.mypy]
-python-version = '3.13'
-files = ['src', 'tests']
+python_version = '3.13'
+files = ['logging_cli', 'tests']
 strict = true
 
 [tool.pytest.ini_options]
-asyncio_mode = 'strict'
-asyncio_default_fixture_loop_scope = 'function'
 testpaths = ['tests']
 addopts = ['-ra', '--strict-markers', '--strict-config']
 filterwarnings = ['error']
@@ -46,3 +44,14 @@ filterwarnings = ['error']
 [build-system]
 requires = ['uv_build>=0.12.5,<0.13.0']
 build-backend = 'uv_build'
+
+[dependency-groups]
+dev = [
+    'mypy>=2.5.0',
+    'pytest>=9.2.0',
+    'ruff>=0.17.8',
+]
+
+[tool.uv.build-backend]
+module-name = 'logging_cli'
+module-root = ''

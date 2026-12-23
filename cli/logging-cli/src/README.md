@@ -10,7 +10,7 @@ rebuilt for my own style, standards and principles.
 It starts, stops, and restarts services and shows how one
 `--log-level` option controls the logging of every sub-command.
 
-Standards lib. Python 3.10 or later.
+Standards lib. Python 3.13 or later.
 
 ## How to Run
 
@@ -30,24 +30,33 @@ $ python -m logging_cli --log-level WARNING restart foo bar baz
 Log levels: `DEBUG` `INFO` `WARNING` `ERROR` `CRITICAL`
 Logs go to standard error. Bad input exits code 2.
 
+## Use from Python
+
+```python
+from logging_cli import Logger
+
+logger = Logger('DEBUG')
+logger.start('foo')
+logger.stop('foo', 'bar')
+```
+
+`Logger(level, stream, name)` configures only its own named logger, so it
+does not change the logging of the program that imports it.
+
 ## Layout
 
-|    File                       | Role                                       |
-|-------------------------------|--------------------------------------------|
-| `logging_cli/main.py`         | Build parser, configure logger, dispatches |
-| `logging_cli/setup.py`        | Log levels, format and configure logger    |
-| `logging_cli/commands/base`   | `Command` protocol every subcommand meets  |
-| `logging_cli/commands/start`  | `start NAME`                               |
-| `logging_cli/commands/stop`   | `stop NAME [NAME ...]`                     |
-| `logging_cli/commands/restart`| `restart NAME [NAME ...]`                  |
-| `logging_cli/commands/format` | `'a', 'b', 'c'` list wording               |
-| `tests/support`               | shared test help                           |
+| File                       | Role                                        |
+|----------------------------|---------------------------------------------|
+| `logging_cli/logger.py`    | `Logger`: setup, commands and list wording  |
+| `logging_cli/cli.py`       | `Cli`: parses arguments and calls `Logger`  |
+| `logging_cli/constants.py` | Log levels, format and the command table    |
+| `logging_cli/main.py`      | Entry point for the installed command       |
+| `tests/support.py`         | shared test help                            |
 
 ## Add a command
 
-1. Write a class with `name`, `help`, `nargs` and `run(services)`, that
-   takes a `logging.Logger` in its constructor.
-2. Add it to the tuple in `build_commands()` in `main.py`
+1. Add a method to `Logger`.
+2. Add its name, help text and `nargs` to `COMMANDS` in `constants.py`.
 
 ## Configuration
 
@@ -56,7 +65,8 @@ No environment variables are used.
 ## Tests
 
 ```sh
-python -m unittest
-ruff check . && ruff format --check .
-mypy logging_cli tests
+uv sync
+uv run pytest
+uv run ruff check . && uv run ruff format --check .
+uv run mypy
 ```
